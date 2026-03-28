@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Empathy Engine</title>
+    <meta name="description" content="A dynamic AI Text-to-Speech service that modulates vocal characteristics based on detected emotions.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon"> 
+</head>
+<body>
+    <div class="background-orchestrator" id="bg-layer"></div>
+    
+    <main class="glass-container">
+        <header>
+            <h1>The <span class="highlight">Empathy</span> Engine</h1>
+            <p>Giving synthesized speech a human emotional range.</p>
+        </header>
+
+        <form id="synthesis-form">
+            <div class="input-group">
+                <textarea id="text-input" name="text" rows="4" placeholder="Type something expressive here... e.g., 'I am absolutely thrilled about this news!'" required></textarea>
+                <div class="action-row">
+                    <button type="submit" id="generate-btn">
+                        <span class="btn-text">Generate Neural Speech</span>
+                        <span class="loader hidden"></span>
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <section id="results-section" class="hidden">
+            <div class="emotion-results">
+                <h2>Analysis Results</h2>
+                <div class="pill-container">
+                    <div class="data-pill">
+                        <span class="label">Detected Emotion</span>
+                        <span class="value" id="res-emotion">-</span>
+                    </div>
+                    <div class="data-pill">
+                        <span class="label">Confidence Score</span>
+                        <span class="value" id="res-confidence">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="voice-mods">
+                <h3>Applied Voice Modulation</h3>
+                <div class="mods-grid">
+                    <div class="mod-card">
+                        <span class="mod-icon">⏱️</span>
+                        <span class="mod-label">Rate (Speed)</span>
+                        <span class="mod-value" id="res-rate">0%</span>
+                    </div>
+                    <div class="mod-card">
+                        <span class="mod-icon">🎵</span>
+                        <span class="mod-label">Pitch (Tone)</span>
+                        <span class="mod-value" id="res-pitch">0Hz</span>
+                    </div>
+                    <div class="mod-card">
+                        <span class="mod-icon">🔊</span>
+                        <span class="mod-label">Volume</span>
+                        <span class="mod-value" id="res-volume">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="audio-player">
+                <audio id="audio-output" controls></audio>
+            </div>
+            
+            <div id="error-message" class="error hidden"></div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
